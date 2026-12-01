@@ -13,7 +13,7 @@ export default function SearchBar({
 }: SearchBarProps) {
   return (
     <div className="relative w-full max-w-md mx-auto">
-      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-meyra-muted">
+      <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gold">
         <Search className="w-4 h-4" />
       </div>
       <input
@@ -21,13 +21,13 @@ export default function SearchBar({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-10 pr-10 py-3 bg-white border border-meyra-border rounded-full text-sm text-meyra-text placeholder-meyra-muted/60 focus:outline-none focus:ring-2 focus:ring-meyra-copper/40 focus:border-meyra-copper transition-all shadow-card"
+        className="w-full pl-10 pr-10 py-3 bg-night-800/80 border border-gold/30 rounded-full text-base sm:text-sm text-cream placeholder-cream-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/40 focus:border-gold transition-all"
       />
       {value && (
         <button
           onClick={() => onChange("")}
           aria-label="Aramayı temizle"
-          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-meyra-muted hover:text-meyra-text min-w-[44px] min-h-[44px] justify-center"
+          className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-cream-muted hover:text-cream min-w-[44px] min-h-[44px] justify-center"
         >
           <X className="w-4 h-4" />
         </button>

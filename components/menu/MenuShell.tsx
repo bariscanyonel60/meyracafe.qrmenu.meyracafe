@@ -81,17 +81,17 @@ export default function MenuShell({ data }: MenuShellProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white pb-16 flex flex-col">
+    <div className="min-h-screen pb-16 flex flex-col">
       {/* Search Header section */}
-      <div className="bg-white border-b border-[#E3D4BB] py-4 px-4 sm:px-6 shadow-sm sticky top-0 z-40">
+      <div className="bg-night-900/85 backdrop-blur-xl border-y border-gold/20 py-3.5 px-4 sm:px-6 shadow-lux sticky top-0 z-40">
         <div className="max-w-7xl mx-auto flex items-center gap-3">
           {currentView !== "categories" && !searchQuery && (
             <button
               onClick={handleBackToCategories}
               aria-label="Kategorilere Dön"
-              className="p-2.5 rounded-full bg-[#FAF7F2] text-[#977958] hover:bg-[#E3D4BB]/40 transition-colors flex items-center justify-center flex-shrink-0 min-w-[40px] min-h-[40px]"
+              className="p-2.5 rounded-full bg-night-700 border border-gold/30 hover:bg-night-600 transition-colors flex items-center justify-center flex-shrink-0 min-w-[44px] min-h-[44px]"
             >
-              <ArrowLeft className="w-5 h-5 text-[#193357]" />
+              <ArrowLeft className="w-5 h-5 text-gold-light" />
             </button>
           )}
           <div className="flex-grow">
@@ -144,19 +144,19 @@ export default function MenuShell({ data }: MenuShellProps) {
 
               <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
                 <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <button
                       onClick={handleBackToCategories}
-                      className="text-xs font-semibold text-[#977958] hover:underline flex items-center gap-1 bg-[#FAF7F2] px-3 py-1.5 rounded-full border border-[#E3D4BB]"
+                      className="text-xs font-semibold flex items-center gap-1 bg-night-700/70 px-3 py-1.5 rounded-full border border-gold/30 hover:border-gold/60 transition-colors flex-shrink-0"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5 text-[#193357]" />
-                      <span className="text-[#193357]">Kategoriler</span>
+                      <ArrowLeft className="w-3.5 h-3.5 text-gold" />
+                      <span className="text-cream">Kategoriler</span>
                     </button>
-                    <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#193357]">
+                    <h2 className="font-serif font-bold text-xl sm:text-2xl text-cream truncate">
                       {currentCategoryName}
                     </h2>
                   </div>
-                  <span className="text-xs text-[#977958] font-medium">
+                  <span className="text-[11px] text-gold font-medium tracking-wider uppercase flex-shrink-0 ml-2">
                     {filteredProducts.length} ürün
                   </span>
                 </div>
