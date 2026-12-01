@@ -35,7 +35,7 @@ export default function CategoryNav({
   }, [activeCategory]);
 
   return (
-    <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E3D4BB] py-3 shadow-sm">
+    <div className="sticky top-[79px] z-30 bg-night-900/80 backdrop-blur-xl border-b border-gold/15 py-3">
       <div
         ref={scrollRef}
         className="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 sm:px-6 max-w-7xl mx-auto"
@@ -50,11 +50,11 @@ export default function CategoryNav({
               onClick={() => onSelectCategory(tab.id)}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all duration-200 min-h-[40px] flex-shrink-0 ${
                 isActive
-                  ? "bg-[#193357] text-white shadow-sm font-semibold"
-                  : "bg-white text-[#193357] border border-[#E3D4BB] hover:bg-[#FAF7F2]"
+                  ? "bg-gradient-to-b from-gold-light to-gold text-night-900 shadow-glow font-semibold border border-gold-light"
+                  : "bg-night-800/70 text-cream border border-gold/25 hover:border-gold/50"
               }`}
             >
-              {Icon && <Icon className="w-3.5 h-3.5 text-[#BC9D77]" />}
+              {Icon && <Icon className={`w-3.5 h-3.5 ${isActive ? "text-night-900" : "text-gold"}`} />}
               <span>{tab.name}</span>
             </button>
           );

@@ -27,11 +27,11 @@ export default function CategoryHome({
           whileTap={{ scale: 0.99 }}
           onClick={onViewAll}
           aria-label="Tüm Ürünler"
-          className="relative isolate flex aspect-[3/1] min-h-[120px] w-full items-center justify-between overflow-hidden rounded-2xl border border-[#E3D4BB] bg-[#193357] p-5 text-left shadow-card transition-all hover:shadow-soft group"
+          className="relative isolate flex aspect-[3/1] min-h-[120px] w-full items-center justify-between overflow-hidden rounded-2xl border border-gold/40 bg-night-800 p-5 text-left shadow-lux transition-all hover:shadow-glow group"
         >
           {bannerImageAvailable && (
             <Image
-              src="/images/tum-menu-banner.webp"
+              src="/images/tum-menu-banner-yilbasi.webp"
               alt=""
               fill
               priority
@@ -42,23 +42,26 @@ export default function CategoryHome({
           )}
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-[#193357]/85 via-[#193357]/45 to-transparent"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-night-950/95 via-night-900/65 to-transparent"
           />
           <span className="flex items-center gap-3">
-            <Sparkles className="h-6 w-6 flex-shrink-0 text-[#E3D4BB]" />
-            <span className="font-serif text-lg font-bold text-white drop-shadow-sm transition-colors group-hover:text-[#E3D4BB] sm:text-xl">
-              Tüm Ürünler
+            <Sparkles className="h-6 w-6 flex-shrink-0 text-gold-light" />
+            <span className="flex flex-col">
+              <span className="font-serif text-lg font-bold text-cream drop-shadow-sm transition-colors group-hover:text-gold-light sm:text-xl">
+                Tüm Ürünler
+              </span>
+              <span className="font-display italic text-sm text-gold-light/90">Yılbaşı Menüsü</span>
             </span>
           </span>
-          <ChevronRight className="h-5 w-5 flex-shrink-0 text-white transition-all group-hover:translate-x-1 group-hover:text-[#E3D4BB]" />
+          <ChevronRight className="h-5 w-5 flex-shrink-0 text-gold-light transition-all group-hover:translate-x-1" />
         </motion.button>
       </div>
 
       {/* Categories Grid */}
       <div>
         <div className="flex items-center justify-between mb-4 max-w-5xl mx-auto">
-          <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#193357] flex items-center gap-2">
-            <Coffee className="w-5 h-5 text-[#BC9D77]" />
+          <h2 className="font-serif font-bold text-xl sm:text-2xl text-cream flex items-center gap-2">
+            <Coffee className="w-5 h-5 text-gold" />
             <span>Kategoriler</span>
           </h2>
         </div>
@@ -73,24 +76,24 @@ export default function CategoryHome({
                 transition={{ duration: 0.3, delay: index * 0.05 }}
                 whileHover={{ y: -4 }}
                 onClick={() => onSelectCategory(category.id)}
-                className="group bg-white rounded-2xl border border-[#E3D4BB] overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 cursor-pointer flex flex-col"
+                className="group lux-card rounded-2xl overflow-hidden shadow-lux hover:shadow-glow transition-all duration-300 cursor-pointer flex flex-col"
               >
                 {/* Category Image */}
-                <div className="relative w-full aspect-[4/3] bg-[#FAF7F2] overflow-hidden">
+                <div className="relative w-full aspect-[4/3] bg-night-800 overflow-hidden">
                   <ProductImage
                     src={category.image}
                     alt={category.imageAlt ?? category.name}
                     sizes="(max-width: 640px) 50vw, 300px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night-900/70 via-transparent to-transparent opacity-80 group-hover:opacity-50 transition-opacity" />
                 </div>
 
                 {/* Category Title & Action */}
-                <div className="p-4 flex items-center justify-between flex-grow">
-                  <h3 className="font-serif font-semibold text-sm sm:text-base text-[#193357] group-hover:text-[#BC9D77] transition-colors">
+                <div className="p-3.5 sm:p-4 flex items-center justify-between gap-2 flex-grow border-t border-gold/15">
+                  <h3 className="font-serif font-semibold text-sm sm:text-base text-cream group-hover:text-gold-light transition-colors">
                     {category.name}
                   </h3>
-                  <div className="w-8 h-8 rounded-full bg-[#FAF7F2] text-[#BC9D77] flex items-center justify-center group-hover:bg-[#BC9D77] group-hover:text-white transition-colors flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full border border-gold/40 text-gold flex items-center justify-center group-hover:bg-gold group-hover:text-night-900 transition-colors flex-shrink-0">
                     <ChevronRight className="w-4 h-4" />
                   </div>
                 </div>

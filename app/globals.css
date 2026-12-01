@@ -1,14 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
 @tailwind base; @tailwind components; @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
-
 :root {
-  --bg-meyra: #FFFFFF;
-  --text-meyra: #193357;
+  --bg-meyra: #0B1729;
+  --text-meyra: #F5EEE1;
+  --gold: #C9A96E;
+  --gold-light: #E8D5A8;
 }
 
 body {
   background-color: var(--bg-meyra);
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% -5%, rgba(201, 169, 110, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 40% at 100% 100%, rgba(30, 54, 94, 0.55) 0%, transparent 70%);
+  background-attachment: fixed;
   color: var(--text-meyra);
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -17,6 +23,58 @@ body {
 
 h1, h2, h3, h4, .font-serif {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+/* Thin gold hairline divider with a diamond in the middle */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gold);
+}
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.7), transparent);
+}
+
+/* Gold-bordered card surface */
+.lux-card {
+  background: linear-gradient(160deg, rgba(30, 54, 94, 0.55) 0%, rgba(16, 32, 57, 0.85) 60%);
+  border: 1px solid rgba(201, 169, 110, 0.22);
+}
+
+/* Snowfall */
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 70%);
+  animation-name: snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -10vh, 0); }
+  50% { transform: translate3d(14px, 50vh, 0); }
+  100% { transform: translate3d(-6px, 110vh, 0); }
+}
+
+/* Twinkling garland lights */
+.twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -29,11 +87,15 @@ h1, h2, h3, h4, .font-serif {
 
 html {
   scroll-behavior: smooth;
+  background-color: #0B1729;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .snowfall {
+    display: none;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

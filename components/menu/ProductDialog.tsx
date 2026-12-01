@@ -52,7 +52,7 @@ export default function ProductDialog({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="absolute inset-0 bg-[#193357]/50 backdrop-blur-sm"
+          className="absolute inset-0 bg-night-950/75 backdrop-blur-sm"
         />
 
         <motion.div
@@ -63,20 +63,20 @@ export default function ProductDialog({
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-product-title"
-          className="relative w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl shadow-modal overflow-hidden max-h-[90vh] sm:max-h-[85vh] flex flex-col z-10"
+          className="relative w-full sm:max-w-lg bg-night-800 border-t sm:border border-gold/30 rounded-t-3xl sm:rounded-3xl shadow-lux overflow-hidden max-h-[90vh] sm:max-h-[85vh] flex flex-col z-10"
         >
           <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
             <button
               ref={closeButtonRef}
               onClick={onClose}
               aria-label="Kapat"
-              className="p-2.5 rounded-full bg-white/90 backdrop-blur-md text-[#193357] shadow-md hover:bg-white transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+              className="p-2.5 rounded-full bg-night-900/80 backdrop-blur-md text-gold-light border border-gold/40 shadow-md hover:bg-night-900 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="relative w-full aspect-[4/3] bg-[#FAF7F2]">
+          <div className="relative w-full aspect-[4/3] bg-night-900">
             <ProductImage
               src={product.image}
               alt={product.imageAlt}
@@ -85,21 +85,21 @@ export default function ProductDialog({
             />
           </div>
 
-          <div className="p-6 overflow-y-auto space-y-4">
+          <div className="p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto space-y-4">
             <div>
-              <span className="text-xs font-medium text-[#BC9D77] uppercase tracking-wider block mb-1">
+              <span className="text-[11px] font-medium text-gold uppercase tracking-[0.2em] block mb-1">
                 {product.categoryName}
               </span>
-              <h2 id="modal-product-title" className="font-serif font-bold text-2xl text-[#193357]">
+              <h2 id="modal-product-title" className="font-serif font-bold text-2xl text-cream">
                 {product.name}
               </h2>
             </div>
 
-            <div className="space-y-2 pt-3 border-t border-[#E3D4BB]">
+            <div className="space-y-2 pt-3 border-t border-gold/25">
               {variants.length === 1 ? (
                 <div>
-                  <span className="text-xs text-[#977958] block">Fiyat</span>
-                  <span className="font-serif font-bold text-2xl text-[#193357]">
+                  <span className="text-xs text-cream-muted block">Fiyat</span>
+                  <span className="font-serif font-bold text-2xl text-gold-light">
                     {formatPrice(variants[0].price)}
                   </span>
                 </div>
@@ -109,8 +109,8 @@ export default function ProductDialog({
                     key={variant.label}
                     className="flex items-center justify-between gap-3"
                   >
-                    <span className="text-sm text-[#977958]">{variant.label}</span>
-                    <span className="font-serif font-bold text-xl text-[#193357]">
+                    <span className="text-sm text-cream-muted">{variant.label}</span>
+                    <span className="font-serif font-bold text-xl text-gold-light">
                       {formatPrice(variant.price)}
                     </span>
                   </div>

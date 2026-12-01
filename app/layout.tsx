@@ -39,6 +39,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
+  themeColor: "#0B1729",
 };
 
 export default function RootLayout({
@@ -48,7 +49,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="tr">
-      <body className="antialiased selection:bg-meyra-copper/20 selection:text-meyra-text">
+      <body className="antialiased selection:bg-gold/30 selection:text-cream">
         <script dangerouslySetInnerHTML={{ __html: cacheGuardScript }} />
         {children}
       </body>

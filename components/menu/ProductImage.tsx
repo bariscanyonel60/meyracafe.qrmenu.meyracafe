@@ -19,7 +19,7 @@ export default function ProductImage({
 
   if (hasError || !src) {
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center bg-meyra-sage-light text-meyra-sage">
+      <div className="absolute inset-0 flex flex-col items-center justify-center bg-night-800 text-gold">
         <Coffee className="w-8 h-8 opacity-60 mb-1" />
         <span className="text-[10px] font-medium tracking-wide opacity-70">Meyra</span>
       </div>
@@ -27,7 +27,7 @@ export default function ProductImage({
   }
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#EFECE6]">
+    <div className="absolute inset-0 overflow-hidden bg-night-800">
       <Image
         src={src}
         alt={alt}
